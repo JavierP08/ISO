@@ -68,7 +68,10 @@ do
 		 	if [ $opcion == "si" ]
 		 	then 
 		 		echo "Actualizando Espere mientras se ejecuta todo el proceso"
-		 		sudo apt upgrade &> /dev/null
+		 		sudo apt upgrade 2> /dev/null
+				echo "============================================"
+				echo "       El sistama se esta actualizando      "
+				echo "============================================"
 		 		if [ $? -ne 0 ]
 		 		then 
 		 			echo "=========================================================="

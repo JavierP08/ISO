@@ -105,7 +105,7 @@ uso_dpkg() {
 			fi 
 			
 #Instala y hace la comprobacion de que haya el archivo .dev 
-			sudo dpkg -i $ruta 2> /dev/null
+			sudo dpkg -R --install $ruta 2> /dev/null
 			
 			if [ $? -ne 0 ]
 			then 

@@ -56,7 +56,7 @@ do
 				3)
 #Desinstalamos y confirmamos de que quiere desinstalar el programa y verificamos de que se haya desinstalado con normalidad o no 
 					read -p "Dime que programa quieres desinstalar: " programa
-					read -p "Vas a instalar $programa, estas seguro [s/n]: " confirmacion
+					read -p "Vas a desinstalar $programa, estas seguro [s/n]: " confirmacion
 					if [ $confirmacion == "s"  ]
 					then
 						sudo apt remove $programa 2> /dev/null
@@ -101,7 +101,7 @@ uso_dpkg() {
 				
 			elif [ "$desinstalar" == "no" ]
 			then 
-				echo "No se deinstalara nada"	
+				echo "No se desinstalara nada"	
 			fi 
 			
 #Instala y hace la comprobacion de que haya el archivo .dev 
@@ -150,6 +150,7 @@ while true
 			 	 	echo "Error: no podemos elegir otra forma de comprimir"
 			 	;;
 			 	esac
+			 	read -p "Pulsa una tecla para seguir " pausa
 		 	done
 
 }
@@ -169,11 +170,11 @@ Descomprimir() {
 			 	case $opcion in 
 			 	1)
 			 		read -p "Dime el nombre del archivo, no es necesaria la estensión:" archivo
-			 		gunzip $archivo
+			 		gunzip $archivo.gz
 			 	;;
 			 	2)
 			 		read -p "Dime el nombre del archivo, no es necesaria la estensión:" archivo
-			 		unzip $archivo
+			 		unzip $archivo.zip
 			 	;;
 			 	3)
 			 		read -p "Dime el archivo que quieres descomprimir:" archivo
@@ -188,6 +189,7 @@ Descomprimir() {
 			 	 	echo "Error: no podemos elegir otra forma de comprimir"
 			 	;;
 			 	esac
+			 	read -p "Pulsa una tecla para seguir " pausa
 		 	done
 
 
